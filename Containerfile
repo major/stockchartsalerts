@@ -1,4 +1,4 @@
-FROM registry.access.redhat.com/ubi9/python-314:latest@sha256:c8d0a2c69042044835b54650c52351447c16e31aeaa8d6c58c187f134fe77f72 AS builder
+FROM registry.access.redhat.com/ubi9/python-314:latest@sha256:a375c732e4465c83b3a1b74a0b15255ee5fb247d128522a9fc6f1cedb423e47a AS builder
 
 WORKDIR /opt/app-root/src
 
@@ -8,7 +8,7 @@ COPY src ./src
 RUN python3 -m pip install --no-cache-dir uv==0.12.18 \
     && uv sync --locked --no-dev --no-editable --python python3.14
 
-FROM registry.access.redhat.com/ubi9/python-314:latest@sha256:c8d0a2c69042044835b54650c52351447c16e31aeaa8d6c58c187f134fe77f72
+FROM registry.access.redhat.com/ubi9/python-314:latest@sha256:a375c732e4465c83b3a1b74a0b15255ee5fb247d128522a9fc6f1cedb423e47a
 
 ARG GIT_COMMIT=unknown
 ARG GIT_BRANCH=unknown
